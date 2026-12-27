@@ -15,7 +15,7 @@ export default async function handler(req, res) {
   const stop = new AbortController(); res.on('close', () => stop.abort());
   try {
     const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', { method: 'POST', signal: stop.signal, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: MODEL, stream: true, max_tokens: 1800, messages: [{ role: 'system', content: SYSTEM }, ...m.map(({ role, content }) => ({ role, content }))] }) });
-    if (!r.ok) { console.error('gateway', r.status, (await r.text()).slice(0, 500)); return res.status([402, 429].includes(r.status) ? r.status : 502).json({ error: 'ai' }); }
+    if (!r.ok) { console.error('gateway', r.status, (await r.text()).slice(0, 500)); return res.status([402, 429].includes(r.status) ? r.status : [401, 403].includes(r.status) ? 503 : 502).json({ error: 'ai' }); }
     res.writeHead(200, { 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no' });
     for await (const c of r.body) res.write(c);
     res.end();

@@ -3,7 +3,7 @@
 const sample = async (input, o = {}) => {
   const messages = typeof input === 'string' ? [{ role: 'user', content: input }] : input;
   const r = await fetch('/api/tutor', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }), signal: o.signal });
-  if (!r.ok) throw { code: r.status === 429 || r.status === 402 ? 'rate_limited' : 'error' };
+  if (!r.ok) throw { code: r.status === 429 || r.status === 402 ? 'rate_limited' : r.status === 503 ? 'off' : 'error' };
   const rd = r.body.getReader(), dec = new TextDecoder(); let buf = '', text = '', truncated = false;
   for (;;) {
     const { value, done } = await rd.read(); if (done) break; buf += dec.decode(value, { stream: true }); const rows = buf.split('\n'); buf = rows.pop();
