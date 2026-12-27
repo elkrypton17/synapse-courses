@@ -1,1 +1,1 @@
-{"name":"synapse-courses","private":true,"type":"module","engines":{"node":"22.x"}}
+{"name":"synapse-courses","private":true,"type":"module","engines":{"node":"22.x"},"dependencies":{"@anthropic-ai/sdk":"^1.25.0"}}
